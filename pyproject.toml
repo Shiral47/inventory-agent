@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "inventory-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary,pool]==3.2.6", "supabase==2.13.0"]
+[project.optional-dependencies]
+test = ["pytest==8.3.5", "pytest-asyncio==0.25.3"]
+agent = ["langgraph==0.3.18", "langgraph-checkpoint-postgres==2.0.19", "langchain-openai==0.3.9", "ipython==8.32.0"]
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = ["integration: requires an isolated PostgreSQL TEST_DATABASE_URL"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
