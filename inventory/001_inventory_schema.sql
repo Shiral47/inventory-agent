@@ -102,7 +102,7 @@ create or replace function inventory.get_budget(p_scenario text)
 returns numeric language sql stable security invoker set search_path=inventory,pg_temp as $$ select remaining_budget from scenario_state where scenario=p_scenario $$;
 create or replace function inventory.list_suppliers(p_scenario text)
 returns setof inventory.suppliers language sql stable security invoker set search_path=inventory,pg_temp as $$ select * from suppliers where active order by name limit 100 $$;
-create or replace function inventory.get_order(p_scenario text,p_product_id uuid)
-returns setof inventory.purchase_orders language sql stable security invoker set search_path=inventory,pg_temp as $$ select * from purchase_orders where id=p_product_id $$;
+create or replace function inventory.get_order(p_scenario text,p_order_id uuid)
+returns setof inventory.purchase_orders language sql stable security invoker set search_path=inventory,pg_temp as $$ select * from purchase_orders where id=p_order_id and scenario=p_scenario $$;
 create or replace function inventory.get_scenario_status(p_scenario text)
 returns setof inventory.scenario_state language sql stable security invoker set search_path=inventory,pg_temp as $$ select * from scenario_state where scenario=p_scenario $$;
