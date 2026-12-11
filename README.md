@@ -16,6 +16,7 @@ A four-stage exercise in safe inventory operations. A LangGraph agent selects fr
 - `src/inventory_agent/` — deterministic calculations, heuristics, and RPC client.
 - `tests/` — unit and isolated PostgreSQL integration tests.
 - `inventory_agent.ipynb` — self-contained Colab notebook with cleared outputs.
+- `library_scout.ipynb` — Pita Labs library review agent using DeepWiki, Tavily, LangGraph, and LangSmith tracing.
 - `docs/scenarios.md` — scenario setup and evaluation.
 - `prompt.md` — technical specification and ground rules.
 
